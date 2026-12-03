@@ -8,7 +8,8 @@ const expectedApps = [
   "tttt", "triple-take", "otolume", "shortcuts-browser",
   "tax-calculator", "flickless-keyboard", "tsugidopa",
 ];
-const localApps = [...expectedApps.filter((slug) => slug !== "tttt"), "sake-rhythm"];
+const hiddenApps = ["sake-rhythm", "playwoods"];
+const localApps = [...expectedApps.filter((slug) => slug !== "tttt"), ...hiddenApps];
 const publicPages = [
   "index.html",
   "apps/triple-take/index.html",
@@ -25,6 +26,7 @@ const publicPages = [
   "apps/tsugidopa/privacy.html",
 ];
 const privacyPages = [
+  "apps/playwoods/privacy.html",
   "apps/tsugidopa/privacy.html",
   "apps/flickless-keyboard/privacy.html",
   "apps/triple-take/privacy.html",
@@ -36,6 +38,8 @@ const allPages = [
   ...publicPages,
   "apps/sake-rhythm/index.html",
   "apps/sake-rhythm/privacy.html",
+  "apps/playwoods/index.html",
+  "apps/playwoods/privacy.html",
   "404.html",
 ];
 const footerPages = [
@@ -53,6 +57,7 @@ const staticFiles = [
   shareImagePath,
   ...expectedApps.map((slug) => `assets/images/orbit/icons/${slug}.webp`),
   "assets/images/orbit/icons/sake-rhythm.webp",
+  "assets/images/orbit/icons/playwoods.webp",
   ...localApps.map((slug) => `assets/images/orbit/icons/${slug}-256.webp`),
   ...["wordmark", "look", "walk-0", "walk-1", "walk-2", "walk-3"].map(
     (sprite) => `assets/images/orbit/${sprite}.png`,
@@ -65,6 +70,7 @@ const staticFiles = [
   "assets/images/apps/triple-take.png",
   "assets/images/apps/flickless-keyboard.png",
   "assets/images/apps/tsugidopa.png",
+  "assets/images/apps/playwoods.png",
 ];
 
 function assert(condition, message) {
@@ -178,6 +184,7 @@ assert(
 
 assert(home.includes('href="/apps/triple-take/"') && home.includes("Triple Take"), "index.html: Triple Take introduction is missing");
 assert(!/sake-rhythm|SakeRhythm/.test(home), "index.html: hidden SakeRhythm entry is still public");
+assert(!/playwoods|Playwoods/.test(home), "index.html: hidden Playwoods entry is still public");
 const appLinks = Array.from(home.matchAll(/<a\b[^>]*>/g), ([tag]) => attributes(tag))
   .filter((link) => link["data-stop"]);
 assert(appLinks.length === expectedApps.length, "index.html: expected seven public app links");
@@ -224,6 +231,7 @@ assert(taxPrivacy.includes("The app uses Google Mobile Ads (AdMob)"), "Tax Calcu
 
 const sitemap = await read("sitemap.xml");
 assert(!sitemap.includes("sake-rhythm"), "sitemap.xml: hidden SakeRhythm page is still listed");
+assert(!sitemap.includes("playwoods"), "sitemap.xml: hidden Playwoods page is still listed");
 
 for (const url of [
   "https://ifapmzadu6.github.io/",
@@ -244,6 +252,8 @@ assert(robots.includes("Sitemap: https://ifapmzadu6.github.io/sitemap.xml"), "ro
 for (const relativePath of [
   "apps/sake-rhythm/index.html",
   "apps/sake-rhythm/privacy.html",
+  "apps/playwoods/index.html",
+  "apps/playwoods/privacy.html",
 ]) {
   const html = await read(relativePath);
   assert(html.includes('content="noindex,nofollow,noarchive"'), `${relativePath}: hidden page must be noindex`);
@@ -270,3 +280,11 @@ assert(!/#007aff/i.test(generatedCss), "generated CSS: old low-contrast blue rem
 console.log(
   `Validated the Astro build: ${allPages.length} HTML pages, ${staticFiles.length} static files, metadata, privacy disclosures, ratings, and internal links.`,
 );
+
+const playwoodsIndex = await read("apps/playwoods/index.html");
+assert(playwoodsIndex.includes("App Store release planned"), "Playwoods must show a planned release before launch");
+assert(playwoodsIndex.includes('href="privacy.html"'), "Playwoods privacy link is missing");
+const playwoodsPrivacy = await read("apps/playwoods/privacy.html");
+assert(playwoodsPrivacy.includes("December 3, 2026"), "Playwoods policy revision date is missing");
+assert(playwoodsPrivacy.includes("only on your device"), "Playwoods on-device storage disclosure is missing");
+assert(playwoodsPrivacy.includes("does not use your location"), "Playwoods location disclosure is missing");
