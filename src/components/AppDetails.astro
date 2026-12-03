@@ -452,3 +452,43 @@ const { app } = Astro.props;
     </Fragment>
   )
 }
+
+{
+  app.slug === "playwoods" && (
+    <Fragment>
+      <section class="section">
+        <h2>What It Is</h2>
+        <p>
+          Each world is a small scene made of painted thin plywood, with the
+          layered edges left showing. It sits on a plinth like a music box:
+          wind the key, and the world plays its tune while its lights flicker.
+        </p>
+        <ul class="feature-list">
+          <li>Every world is lit by the real local time of the place it comes from</li>
+          <li>Slide the hour dial to visit a world in the morning, at dusk, or at night</li>
+          <li>Step inside with Next spot and look around from the streets and squares</li>
+          <li>Tap the small things to read their notes, and keep what you found in the Field Guide</li>
+          <li>A Home Screen widget shows the world that is at its best right now</li>
+          <li>New worlds arrive on the shelf over time</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Support and Privacy</h2>
+        <p>
+          Playwoods has no account, no advertising, no analytics, and no
+          notifications. The worlds are downloaded from Apple as part of the
+          app. What you found and whether you have wound a world are kept only
+          on your iPhone.
+        </p>
+        <p><strong>Compatibility:</strong> iOS 26.0 or later, iPhone</p>
+        <p><strong>Languages:</strong> English, Japanese</p>
+        <p><strong>Price:</strong> Free</p>
+        <p><a href="privacy.html">Privacy Policy</a></p>
+        <p>
+          For help with this app, <a href="mailto:Keisuke.Karijuku@gmail.com">email support</a>.
+        </p>
+      </section>
+    </Fragment>
+  )
+}
