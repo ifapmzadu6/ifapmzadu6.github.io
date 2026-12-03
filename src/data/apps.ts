@@ -55,6 +55,22 @@ export const apps: AppDefinition[] = [
     privacyShowIcon: true,
   },
   {
+    slug: "playwoods",
+    name: "Playwoods",
+    pageTitle: "Playwoods - Plywood Music Box Worlds",
+    description:
+      "Small plywood worlds that play like music boxes, each lit by the real local time of the place it comes from",
+    cardDescription: "Plywood music box worlds lit by their own local time",
+    subtitle: "Wind a small plywood world and listen",
+    icon: "/assets/images/apps/playwoods.png",
+    isPublic: false,
+    storeLinks: [],
+    statusLabel: "App Store release planned",
+    privacyDescription:
+      "How Playwoods handles world downloads and the data stored on your device",
+    privacyShowIcon: true,
+  },
+  {
     slug: "triple-take",
     name: "Triple Take",
     pageTitle: "Triple Take: Zoom Meme Maker",
@@ -192,22 +208,6 @@ export const apps: AppDefinition[] = [
     ],
     privacyDescription:
       "How Tsugidopa handles your tap count and the data stored on your device",
-    privacyShowIcon: true,
-  },
-  {
-    slug: "playwoods",
-    name: "Playwoods",
-    pageTitle: "Playwoods - Plywood Music Box Worlds",
-    description:
-      "Small plywood worlds that play like music boxes, each lit by the real local time of the place it comes from",
-    cardDescription: "Plywood music box worlds lit by their own local time",
-    subtitle: "Wind a small plywood world and listen",
-    icon: "/assets/images/apps/playwoods.png",
-    isPublic: false,
-    storeLinks: [],
-    statusLabel: "App Store release planned",
-    privacyDescription:
-      "How Playwoods handles world downloads and the data stored on your device",
     privacyShowIcon: true,
   },
 ];
