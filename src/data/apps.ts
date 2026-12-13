@@ -63,8 +63,12 @@ export const apps: AppDefinition[] = [
     cardDescription: "Plywood music box worlds lit by their own local time",
     subtitle: "Wind a small plywood world and listen",
     icon: "/assets/images/apps/playwoods.png",
-    isPublic: false,
+    isPublic: true,
     storeLinks: [
+      {
+        label: "Play in your browser",
+        url: "https://play.playwoods.tootiredtotype.com/",
+      },
       {
         label: "Visit the Playwoods website",
         url: "https://playwoods.tootiredtotype.com/",

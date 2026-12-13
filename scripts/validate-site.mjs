@@ -6,9 +6,9 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const root = path.join(projectRoot, "dist");
 const expectedApps = [
   "tttt", "triple-take", "otolume", "shortcuts-browser",
-  "tax-calculator", "flickless-keyboard", "tsugidopa",
+  "tax-calculator", "flickless-keyboard", "tsugidopa", "playwoods",
 ];
-const hiddenApps = ["sake-rhythm", "playwoods"];
+const hiddenApps = ["sake-rhythm"];
 const localApps = [...expectedApps.filter((slug) => slug !== "tttt"), ...hiddenApps];
 const publicPages = [
   "index.html",
@@ -24,6 +24,8 @@ const publicPages = [
   "apps/flickless-keyboard/privacy.html",
   "apps/tsugidopa/index.html",
   "apps/tsugidopa/privacy.html",
+  "apps/playwoods/index.html",
+  "apps/playwoods/privacy.html",
 ];
 const privacyPages = [
   "apps/playwoods/privacy.html",
@@ -184,10 +186,10 @@ assert(
 
 assert(home.includes('href="/apps/triple-take/"') && home.includes("Triple Take"), "index.html: Triple Take introduction is missing");
 assert(!/sake-rhythm|SakeRhythm/.test(home), "index.html: hidden SakeRhythm entry is still public");
-assert(!/playwoods|Playwoods/.test(home), "index.html: hidden Playwoods entry is still public");
+assert(home.includes('href="/apps/playwoods/"'), "index.html: Playwoods introduction is missing");
 const appLinks = Array.from(home.matchAll(/<a\b[^>]*>/g), ([tag]) => attributes(tag))
   .filter((link) => link["data-stop"]);
-assert(appLinks.length === expectedApps.length, "index.html: expected seven public app links");
+assert(appLinks.length === expectedApps.length, "index.html: expected eight public app links");
 assert(appLinks[0]["data-stop"] === "tttt", "index.html: tttt.. must be the first app");
 for (const slug of expectedApps) {
   const href = slug === "tttt" ? "https://tootiredtotype.com/en/" : "/apps/" + slug + "/";
@@ -231,7 +233,6 @@ assert(taxPrivacy.includes("The app uses Google Mobile Ads (AdMob)"), "Tax Calcu
 
 const sitemap = await read("sitemap.xml");
 assert(!sitemap.includes("sake-rhythm"), "sitemap.xml: hidden SakeRhythm page is still listed");
-assert(!sitemap.includes("playwoods"), "sitemap.xml: hidden Playwoods page is still listed");
 
 for (const url of [
   "https://ifapmzadu6.github.io/",
@@ -241,6 +242,7 @@ for (const url of [
   "https://ifapmzadu6.github.io/apps/tax-calculator/",
   "https://ifapmzadu6.github.io/apps/flickless-keyboard/",
   "https://ifapmzadu6.github.io/apps/tsugidopa/",
+  "https://ifapmzadu6.github.io/apps/playwoods/",
 ]) {
   assert(sitemap.includes(`<loc>${url}</loc>`), `sitemap.xml: missing ${url}`);
 }
@@ -252,8 +254,6 @@ assert(robots.includes("Sitemap: https://ifapmzadu6.github.io/sitemap.xml"), "ro
 for (const relativePath of [
   "apps/sake-rhythm/index.html",
   "apps/sake-rhythm/privacy.html",
-  "apps/playwoods/index.html",
-  "apps/playwoods/privacy.html",
 ]) {
   const html = await read(relativePath);
   assert(html.includes('content="noindex,nofollow,noarchive"'), `${relativePath}: hidden page must be noindex`);
@@ -284,6 +284,8 @@ console.log(
 const playwoodsIndex = await read("apps/playwoods/index.html");
 assert(playwoodsIndex.includes("App Store release planned"), "Playwoods must show a planned release before launch");
 assert(playwoodsIndex.includes('href="privacy.html"'), "Playwoods privacy link is missing");
+assert(playwoodsIndex.includes('href="https://play.playwoods.tootiredtotype.com/"'), "Playwoods web version link is missing");
+assert(playwoodsIndex.includes('content="index,follow"'), "Playwoods introduction must be publicly indexed");
 const playwoodsPrivacy = await read("apps/playwoods/privacy.html");
 assert(playwoodsPrivacy.includes("December 3, 2026"), "Playwoods policy revision date is missing");
 assert(playwoodsPrivacy.includes("only on your device"), "Playwoods on-device storage disclosure is missing");
