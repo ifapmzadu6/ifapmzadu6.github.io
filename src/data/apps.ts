@@ -64,6 +64,7 @@ export const apps: AppDefinition[] = [
     subtitle: "Wind a small plywood world and listen",
     icon: "/assets/images/apps/playwoods.png",
     isPublic: true,
+    externalUrl: "https://playwoods.tootiredtotype.com/",
     storeLinks: [
       {
         label: "Play in your browser",
@@ -74,7 +75,6 @@ export const apps: AppDefinition[] = [
         url: "https://playwoods.tootiredtotype.com/",
       },
     ],
-    statusLabel: "App Store release planned",
     privacyDescription:
       "How Playwoods handles world downloads and the data stored on your device",
     privacyShowIcon: true,
