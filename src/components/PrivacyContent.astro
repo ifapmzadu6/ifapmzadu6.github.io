@@ -615,20 +615,56 @@ const { app } = Astro.props;
         <h2>Overview</h2>
         <p>
           Flickless Keyboard is a Japanese keyboard for iPhone. It consists of
-          the app and a keyboard extension. Neither collects the text you type
-          or any personal information, and neither sends data off your device.
+          the app and a keyboard extension. Neither collects the text you type,
+          your photos, or any personal information, and neither sends data off
+          your device.
         </p>
-        <p><strong>Effective date:</strong> November 5, 2026</p>
+        <p><strong>Effective date:</strong> January 2, 2027</p>
       </section>
 
       <section class="section">
         <h2>Data Collection</h2>
         <p>
           Neither Flickless Keyboard nor its developer collects typed text,
-          conversion history, contacts, location, device identifiers,
+          conversion history, photos, contacts, location, device identifiers,
           advertising identifiers, or usage data. The app and the keyboard do
-          not communicate with any server. Kana-to-kanji conversion (Mozc) and
-          English word completion run entirely on your device.
+          not communicate with any server. Kana-to-kanji conversion (Mozc),
+          English word completion, and text recognition in screenshots run
+          entirely on your device.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Photos and Screenshots</h2>
+        <p>
+          The keyboard can list the text found in your recent screenshots so
+          that you can enter it with a tap. This feature is optional. It works
+          only if you allow access to your photos in the app, and the keyboard
+          works without it.
+        </p>
+        <ul class="feature-list">
+          <li>
+            The keyboard reads your photo library only while the screenshot
+            list is open, from when you tap the screenshot button until the
+            list closes.
+          </li>
+          <li>
+            It uses only your five most recent screenshots. It does not use
+            your other photos.
+          </li>
+          <li>
+            Text is recognized on your device. The images and the recognized
+            text are not saved, not used for conversion learning, and not sent
+            off your device. They are discarded when the list closes.
+          </li>
+          <li>
+            iOS asks for access to all photos because a screenshot you have
+            just taken is not included when you share only selected photos.
+          </li>
+        </ul>
+        <p>
+          You can withdraw access at any time in iOS Settings, under Privacy
+          &amp; Security, then Photos.
         </p>
       </section>
 
@@ -668,8 +704,9 @@ const { app } = Astro.props;
             type.
           </li>
           <li>
-            Setup progress: whether the keyboard has been added and whether
-            Full Access has been allowed
+            Setup progress: whether the keyboard has been added, whether Full
+            Access has been allowed, and whether access to photos has been
+            allowed
           </li>
         </ul>
       </section>
@@ -678,7 +715,7 @@ const { app } = Astro.props;
         <h2>Full Access</h2>
         <p>
           The app asks you to turn on Allow Full Access for the keyboard in iOS
-          Settings, for two reasons:
+          Settings, for three reasons:
         </p>
         <ul class="feature-list">
           <li>
@@ -689,10 +726,15 @@ const { app } = Astro.props;
             To share the settings you change in the app, and the conversion
             learning, with the keyboard.
           </li>
+          <li>
+            To read your recent screenshots when you tap the screenshot button,
+            if you have also allowed access to photos.
+          </li>
         </ul>
         <p>
           Even with Full Access allowed, the keyboard does not use the network
-          and does not send the text you type off your device.
+          and does not send the text you type, your photos, or the text in them
+          off your device.
         </p>
       </section>
 
